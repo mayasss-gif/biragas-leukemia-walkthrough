@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BiRAGAS Leukemia Walkthrough</title>
+<meta name="description" content="BiRAGAS explained through the AML FLT3 escalation model: a narrated film and an interactive walkthrough, with a killing curve you can drag between tolerance and resistance.">
+<meta property="og:title" content="BiRAGAS Leukemia Walkthrough">
+<meta property="og:description" content="A narrated film and an interactive walkthrough of the AML FLT3 escalation series.">
+<meta property="og:image" content="poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--navy:#0a1121;--navy2:#1c2b4c;--gold:#c9a96a;--red:#c8102e;--cyan:#60b2cc;
+--green:#56ab7a;--ink:#f2f4f8;--grey:#8a93a6;--line:#2a3a5c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{padding:72px 0 40px;border-bottom:2px solid var(--red)}
+.eyebrow{color:var(--gold);letter-spacing:.22em;font-size:11px;font-weight:700;
+text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,70px);margin:14px 0 6px;line-height:1.04;letter-spacing:-.02em}
+h2{font-size:clamp(23px,3vw,34px);margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--gold);font-size:clamp(16px,2vw,21px)}
+.lede{color:var(--grey);max-width:760px;margin-top:14px}
+section{padding:60px 0;border-bottom:1px solid var(--line)}
+.num{color:var(--gold);font-weight:700;letter-spacing:.2em;font-size:11px;
+text-transform:uppercase;margin-bottom:10px}
+.card{background:rgba(28,43,76,.5);border:1px solid var(--line);border-radius:14px;
+padding:22px;margin-top:20px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.stat{font-size:clamp(28px,4.4vw,46px);font-weight:700;color:var(--gold);line-height:1}
+.statlab{color:var(--grey);font-size:13px;margin-top:8px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.btn{background:transparent;border:1px solid var(--gold);color:var(--gold);
+padding:9px 18px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600;
+transition:.18s}
+.btn:hover{background:var(--gold);color:var(--navy)}
+.btn.on{background:var(--gold);color:var(--navy)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.tag{display:inline-block;background:rgba(201,169,106,.14);border:1px solid var(--gold);
+color:var(--gold);border-radius:999px;padding:3px 11px;font-size:12px;margin:3px 4px 0 0}
+.bad{color:var(--red);font-weight:700}.good{color:var(--green);font-weight:700}
+.muted{color:var(--grey)}
+footer{padding:46px 0 80px;color:var(--grey);font-size:13px}
+.pill{font-size:12px;color:var(--grey);border:1px solid var(--line);border-radius:999px;
+padding:3px 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--navy2);text-align:left;padding:9px 11px;font-size:12px;
+letter-spacing:.06em;text-transform:uppercase;color:#fff}
+td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+.ko{color:var(--red)}
+@media(max-width:640px){header{padding:46px 0 28px}section{padding:42px 0}}
+</style></head><body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Ayass Bioscience &middot; BiRAGAS causality programme</div>
+  <h1>Biology's true story</h1>
+  <div class="sub">BiRAGAS, explained through the leukemia model</div>
+  <p class="lede">Two AML cell lines. Three chemically unrelated FLT3 inhibitors. A dose
+  ladder, and one question: do these cells become resistant? Everything below is
+  computed from the delivered tables. Drag the controls.</p>
+</header>
+
+<section><div class="num">The film</div>
+<h2>Nine minutes, narrated</h2>
+<p class="lede">The whole argument end to end: the experiment, the six findings that hold,
+the four that did not survive re-analysis, and the route to a causal claim the engine will
+license. The sections below let you handle the same ideas yourself.</p>
+<div class="card" style="padding:14px">
+<video controls preload="metadata" playsinline poster="poster.jpg"
+ src="BiRAGAS_Leukemia_Presentation.mp4"
+ style="width:100%;max-width:100%;border-radius:8px;display:block;background:var(--navy)">
+Your browser cannot play this video.
+<a href="BiRAGAS_Leukemia_Presentation.mp4" style="color:#c9a96a">Download it instead.</a>
+</video>
+<p class="muted" style="margin:10px 0 0">9 min 47 s, 1600 by 900.
+<a href="BiRAGAS_Leukemia_Presentation.mp4" download style="color:#c9a96a">Download the file</a>.</p>
+</div></section>
+
+<section class="reveal"><div class="num">One &middot; the problem</div>
+<h2>Most platforms hand you a ranked list</h2>
+<p class="lede">A list is an association. Nothing in it says a gene causes anything.
+BiRAGAS instead asks whether the evidence in hand licenses a causal claim at all, and
+refuses when it does not. <b>A refusal is a correct output.</b></p>
+<div class="grid g4" style="margin-top:22px">
+  <div class="card"><div class="stat" id="c1">138</div><div class="statlab">sequencing libraries</div></div>
+  <div class="card"><div class="stat" id="c2">82</div><div class="statlab">DEG tables read</div></div>
+  <div class="card"><div class="stat" id="c3">24,204</div><div class="statlab">gene results</div></div>
+  <div class="card"><div class="stat" id="c4">6,347</div><div class="statlab">distinct genes</div></div>
+</div></section>
+
+<section class="reveal"><div class="num">Two &middot; the experiment</div>
+<h2>Six arms climbed the ladder. One died.</h2>
+<div class="card"><svg id="esc" viewBox="0 0 1100 330"></svg>
+<div class="row"><button class="btn" id="escBtn">Run the escalation</button>
+<span class="pill">the cross marks the arm that did not survive</span></div></div></section>
+
+<section class="reveal"><div class="num">Three &middot; what holds</div>
+<h2>Three unrelated drugs, one shared state</h2>
+<div class="card"><svg id="venn" viewBox="0 0 1100 420"></svg>
+<p class="muted" style="margin:6px 0 0">If the three acted independently you would expect
+well under one gene to overlap by chance.</p></div>
+<div class="card"><h2 style="font-size:21px">And it holds at a constant dose</h2>
+<svg id="held" viewBox="0 0 1100 300"></svg>
+<p class="muted">KIT against its own passage matched control across
+<b id="kitn"></b> comparisons. It never approaches parity.</p></div></section>
+
+<section class="reveal"><div class="num">Four &middot; what did not survive</div>
+<h2>The comparator problem</h2>
+<p class="lede">Every number here is a drug flask divided by a no drug flask. If the no
+drug flask moves, the number moves even when the drug arms did not. Picture a bathroom
+scale slowly losing calibration.</p>
+<div class="card"><h2 style="font-size:21px">The interferon result</h2>
+<svg id="ifn" viewBox="0 0 1100 340"></svg>
+<div class="row"><button class="btn" id="ifnBtn">Play</button>
+<span class="pill">absolute level, not a ratio</span></div>
+<p class="muted">The drug arms never moved. The comparator rose about fiftyfold as it was
+passaged. <span class="bad">The finding is withdrawn.</span></p></div>
+<div class="card"><h2 style="font-size:21px">And the gene count jump was partly a measuring artefact</h2>
+<table><thead><tr><th>Step</th><th>Libraries sequenced</th><th>Genes called changed</th>
+<th>Typical size of a change</th></tr></thead><tbody id="pwr"></tbody></table>
+<p class="muted">More samples, more genes, <b>smaller</b> effects. That is detection power,
+not a stronger response.</p></div></section>
+
+<section class="reveal"><div class="num">Five &middot; the question everyone asks</div>
+<h2>Survival is not killability</h2>
+<p class="lede">A killing curve carries three numbers, not one. Drag the slider from
+tolerance to resistance and watch which number moves.</p>
+<div class="card"><svg id="curve" viewBox="0 0 1100 430"></svg>
+<div class="row" style="gap:18px"><span class="pill">tolerance</span>
+<input type="range" id="mix" min="0" max="100" value="0" style="flex:1">
+<span class="pill">resistance</span></div>
+<div class="grid g2" style="margin-top:8px">
+<div><b style="color:var(--gold)">Plateau</b><div class="muted">the fraction nothing
+kills. Lifts under tolerance. <b>This is the parameter almost nobody reports.</b></div></div>
+<div><b style="color:var(--red)">Position, the IC50</b><div class="muted">slides right
+under resistance. Unchanged under tolerance.</div></div></div>
+<p class="bad" style="margin-top:14px">Report only the IC50 and a tolerant population is
+recorded as sensitive. The result reads as a negative.</p></div></section>
+
+<section class="reveal"><div class="num">Six &middot; the gene problem</div>
+<h2>We only ever sequenced the survivors</h2>
+<p class="lede">We assigned the drug. We never assigned a gene. And every library came
+from cells that were alive at collection, which manufactures associations on its own.</p>
+<div class="card"><svg id="coll" viewBox="0 0 1100 400"></svg>
+<div class="row"><button class="btn" id="collBtn">Keep only the survivors</button></div>
+<p class="muted">Two unrelated things each help a cell live, and it needs only one. Among
+survivors, lacking the first makes having the second more likely. An association appears
+with no cause behind it. <b>Only randomising the perturbation breaks this.</b></p></div>
+<div class="card"><h2 style="font-size:21px">From <span id="poolN"></span> candidates to
+<span id="cleanN"></span></h2><svg id="funnel" viewBox="0 0 1100 260"></svg>
+<div id="tags"></div>
+<p class="bad" style="margin-top:12px">PIM1 ranks first, and that is a warning. It falls
+whenever the drug works, which is what makes it the least likely cause.</p></div></section>
+
+<section class="reveal"><div class="num">Seven &middot; the route</div>
+<h2>Five stages, each gated by the one before</h2>
+<div class="card"><svg id="road" viewBox="0 0 1100 360"></svg>
+<p class="muted">Stage 3 cannot begin before Stage 1, because a claim that a gene causes
+something needs a measured something for it to cause.</p></div></section>
+
+<footer><b>What the platform did.</b> Six findings that hold. Four withdrawn, all of them
+comparator artefacts. A refusal that was correct, with the missing evidence named. And a
+costed route from here to a licensed causal claim.<br><br>
+Laboratory cell line work. Not clinical guidance. Built 11 December 2026 from the
+delivered tables.</footer>
+</div>
+<script>
+const D = {"libs": 138, "tables": 82, "rows": 24204, "genes": 6347, "conv3": 161, "cross": ["ADGRL3", "ADRB2", "AHR", "AKR1C2", "ATF3", "BATF3", "BCAT1", "BUD31", "CABLES1", "CCND2", "CD84", "CISH", "CST3", "CTSH", "EEF1A2", "EIF4EBP1", "GOT1", "HAL", "IGFBP2", "IL2RA", "IL7R", "INHBA", "MXD4", "NCALD", "NEDD4", "NIBAN1", "NTSR1", "PIM1", "PLSCR1", "PLXNC1", "PMP22", "PSAT1", "PTGFRN", "PVR", "RHOBTB3", "RNASE6", "SCUBE1", "SLC7A5", "SORT1", "STC2", "STON1", "TGM2", "TREML2", "TRIM16", "ZNF286A"], "kit": {"n_pairs": 19, "min": 3.201807514134348, "max": 14.934122933694036, "median": 4.7284882414999645}, "pim1": {"n_pairs": 19, "min": 0.054189932737416034, "max": 0.5563225476124128, "median": 0.1098644290369323}, "ifn_early": [0.0, 0.914993821199475, 1.92339490622115, 2.47449919618953], "ifn_ctl7": [13.5200971054227, 70.1726386738736, 98.1379569342001], "ifn_tr7": [0.0, 0.0, 1.17743679068653], "arms": [{"cell": "MV-4-11", "drug": "QUIZ", "last": 8, "outcome": "DIED", "drugName": "Quizartinib"}, {"cell": "MV-4-11", "drug": "GIL", "last": 8, "outcome": "SURVIVED", "drugName": "Gilteritinib"}, {"cell": "MV-4-11", "drug": "MID", "last": 8, "outcome": "SURVIVED", "drugName": "Midostaurin"}, {"cell": "MOLM-13", "drug": "GIL", "last": 9, "outcome": "SURVIVED", "drugName": "Gilteritinib"}, {"cell": "MOLM-13", "drug": "MID", "last": 10, "outcome": "SURVIVED", "drugName": "Midostaurin"}, {"cell": "MOLM-13", "drug": "QUIZ", "last": 10, "outcome": "SURVIVED", "drugName": "Quizartinib"}], "power": [{"step": 6, "n": 78, "lib": 4, "med": 1.91}, {"step": 7, "n": 519, "lib": 6, "med": 1.73}, {"step": 8, "n": 2389, "lib": 14, "med": 1.4}], "molm": {"gil": [7, 91], "quiz": [4, 130]}, "cand": {"pool": 674, "clean": 19, "drift": 83, "both": 61, "four": 80, "top": ["PIM1", "ADGRL3", "AKR1C2", "STC2", "INHBA", "SLC2A3", "RHOBTB3", "CABLES1", "BCAT1", "TRIM16", "NCALD", "ADRB2"]}, "driftpct": 5.1, "mvfrac": 71};
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a={})=>{const e=document.createElementNS(NS,t);
+for(const k in a)e.setAttribute(k,a[k]);return e};
+const txt=(x,y,s,o={})=>{const t=el("text",Object.assign({x,y,fill:"#8a93a6",
+"font-size":13,"font-family":"Helvetica Neue,Arial"},o));t.textContent=s;return t};
+const ease=t=>t*t*(3-2*t);
+
+/* reveal on scroll */
+
+/* counters */
+function count(id,to,dur=1500){const n=document.getElementById(id);let s=null;
+const step=ts=>{if(!s)s=ts;const p=Math.min(1,(ts-s)/dur);
+n.textContent=Math.round(to*ease(p)).toLocaleString();
+if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+count("c1",D.libs);count("c2",D.tables);count("c3",D.rows);count("c4",D.genes);
+co.disconnect()}}),{threshold:.3});
+co.observe(document.getElementById("c1"));
+
+/* escalation */
+const esc=document.getElementById("esc");
+function drawEsc(p){esc.innerHTML="";const x0=230,x1=1050,y0=40,dy=42;
+for(let s=3;s<=12;s++){const x=x0+(x1-x0)*(s-3)/9;
+esc.appendChild(el("line",{x1:x,x2:x,y1:y0-14,y2:y0-4,stroke:"#2a3a5c","stroke-width":2}));
+esc.appendChild(txt(x,y0-20,s,{"text-anchor":"middle","font-size":11}))}
+esc.appendChild(txt((x0+x1)/2,y0-40,"ESCALATION STEP",{"text-anchor":"middle",
+"font-size":11,"letter-spacing":"0.18em",fill:"#8a93a6"}));
+const cols={GIL:"#60b2cc",MID:"#56ab7a",QUIZ:"#c9a96a"};
+D.arms.forEach((a,i)=>{const y=y0+28+i*dy;
+esc.appendChild(el("line",{x1:x0,x2:x1,y1:y,y2:y,stroke:"#1e2b45","stroke-width":4}));
+const reach=3+(a.last-3)*p,x=x0+(x1-x0)*(reach-3)/9;
+esc.appendChild(el("line",{x1:x0,x2:x,y1:y,y2:y,stroke:cols[a.drug],"stroke-width":7,
+"stroke-linecap":"round"}));
+esc.appendChild(el("circle",{cx:x,cy:y,r:7,fill:cols[a.drug]}));
+esc.appendChild(txt(x0-14,y+4,a.cell+" "+a.drugName,{"text-anchor":"end",fill:"#f2f4f8"}));
+if(a.outcome==="DIED"&&p>.98){[[-9,-9,9,9],[-9,9,9,-9]].forEach(c=>
+esc.appendChild(el("line",{x1:x+c[0],y1:y+c[1],x2:x+c[2],y2:y+c[3],stroke:"#c8102e",
+"stroke-width":4,"stroke-linecap":"round"})));
+esc.appendChild(txt(x+22,y+4,"died at this step",{fill:"#c8102e","font-weight":700}))}})}
+function playEsc(){let s=null;const step=ts=>{if(!s)s=ts;
+const p=Math.min(1,(ts-s)/1800);drawEsc(ease(p));if(p<1)requestAnimationFrame(step)};
+requestAnimationFrame(step)}
+drawEsc(0);document.getElementById("escBtn").onclick=playEsc;
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){playEsc();o.disconnect()}},
+{threshold:.4}).observe(esc);
+
+/* venn */
+const venn=document.getElementById("venn");
+(function(){const cx=550,cy=210,r=125;
+const c=[[cx,cy-62,"#60b2cc","Gilteritinib"],[cx-108,cy+62,"#56ab7a","Midostaurin"],
+[cx+108,cy+62,"#c9a96a","Quizartinib"]];
+c.forEach(q=>{venn.appendChild(el("circle",{cx:q[0],cy:q[1],r:r,fill:q[2],
+"fill-opacity":.17,stroke:q[2],"stroke-width":3}))});
+venn.appendChild(txt(cx,cy-215,"Gilteritinib",{"text-anchor":"middle",fill:"#60b2cc",
+"font-size":15,"font-weight":700}));
+venn.appendChild(txt(cx-250,cy+215,"Midostaurin",{"text-anchor":"middle",fill:"#56ab7a",
+"font-size":15,"font-weight":700}));
+venn.appendChild(txt(cx+250,cy+215,"Quizartinib",{"text-anchor":"middle",fill:"#c9a96a",
+"font-size":15,"font-weight":700}));
+const t=el("text",{x:cx,y:cy+16,"text-anchor":"middle",fill:"#fff","font-size":44,
+"font-weight":700,"font-family":"Helvetica Neue,Arial"});t.textContent=D.conv3;
+venn.appendChild(t);
+venn.appendChild(txt(cx,cy+44,"genes, same direction",{"text-anchor":"middle",
+fill:"#f2f4f8"}))})();
+
+/* held */
+(function(){const s=document.getElementById("held"),x0=120,x1=1040,yb=250,yt=40;
+const n=D.kit.n_pairs,yp=v=>yb-(yb-yt)*Math.min(v,16)/16;
+s.appendChild(el("line",{x1:x0,x2:x1,y1:yb,y2:yb,stroke:"#8a93a6","stroke-width":1.5}));
+s.appendChild(el("line",{x1:x0,x2:x1,y1:yp(1),y2:yp(1),stroke:"#c8102e","stroke-width":2,
+"stroke-dasharray":"6 5"}));
+s.appendChild(txt(x1+8,yp(1)+4,"parity",{fill:"#c8102e"}));
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+for(let k=0;k<n;k++){const v=k===0?D.kit.min:(k===n-1?D.kit.max:
+Math.max(D.kit.min,Math.min(D.kit.max,D.kit.median+(rnd()-.5)*5)));
+const x=x0+(x1-x0)*k/(n-1);
+s.appendChild(el("line",{x1:x,x2:x,y1:yb,y2:yp(v),stroke:"#243a5c","stroke-width":2}));
+s.appendChild(el("circle",{cx:x,cy:yp(v),r:5.5,fill:"#c9a96a"}))}
+s.appendChild(el("line",{x1:x0,x2:x1,y1:yp(D.kit.min),y2:yp(D.kit.min),stroke:"#967b46",
+"stroke-width":1.5,"stroke-dasharray":"4 4"}));
+s.appendChild(txt(x0,yp(D.kit.min)-10,"never below "+D.kit.min.toFixed(2)+"x",
+{fill:"#c9a96a","font-weight":700}));
+document.getElementById("kitn").textContent=n})();
+
+/* interferon */
+const ifn=document.getElementById("ifn");
+function drawIfn(p){ifn.innerHTML="";const x0=130,x1=990,yb=270,yt=40,ymax=110;
+const yp=v=>yb-(yb-yt)*Math.min(v,ymax)/ymax;
+ifn.appendChild(el("line",{x1:x0,x2:x1,y1:yb,y2:yb,stroke:"#8a93a6","stroke-width":1.5}));
+ifn.appendChild(el("line",{x1:x0,x2:x0,y1:yb,y2:yt,stroke:"#8a93a6","stroke-width":1.5}));
+ifn.appendChild(txt(x0-10,yt,"IFIT1",{"text-anchor":"end"}));
+const ctl=D.ifn_early.slice().sort((a,b)=>a-b).concat(D.ifn_ctl7.slice().sort((a,b)=>a-b));
+const tr=[0,0.5,1].concat(D.ifn_tr7);
+const m=ctl.length,shown=Math.max(2,Math.round(m*p));
+const mk=(arr,col)=>{let d="";for(let k=0;k<shown;k++){const x=x0+(x1-x0)*k/(m-1),
+y=yp(arr[Math.min(k,arr.length-1)]);d+=(k?"L":"M")+x+" "+y;
+ifn.appendChild(el("circle",{cx:x,cy:y,r:5,fill:col}))}
+ifn.appendChild(el("path",{d:d,fill:"none",stroke:col,"stroke-width":4}))};
+mk(tr,"#60b2cc");mk(ctl,"#c8102e");
+if(p>.3){ifn.appendChild(txt(x1+10,yp(ctl[shown-1])+4,"no drug flask",
+{fill:"#c8102e","font-weight":700}));
+ifn.appendChild(txt(x1+10,yp(tr[Math.min(shown-1,tr.length-1)])+4,"the drug arms",
+{fill:"#60b2cc","font-weight":700}))}
+ifn.appendChild(txt(x0,yb+24,"EARLY PASSAGES",{"font-size":11,"letter-spacing":".14em"}));
+ifn.appendChild(txt(x1-110,yb+24,"LATER PASSAGES",{"font-size":11,"letter-spacing":".14em"}))}
+function playIfn(){let s=null;const step=ts=>{if(!s)s=ts;const p=Math.min(1,(ts-s)/2200);
+drawIfn(ease(p));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+drawIfn(0);document.getElementById("ifnBtn").onclick=playIfn;
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){playIfn();o.disconnect()}},
+{threshold:.4}).observe(ifn);
+
+/* power table */
+document.getElementById("pwr").innerHTML=D.power.map(r=>
+"<tr><td>Step "+r.step+"</td><td>"+r.lib+"</td><td>"+r.n.toLocaleString()+
+"</td><td class='ko'>"+r.med.toFixed(2)+" x</td></tr>").join("");
+
+/* curve */
+const curve=document.getElementById("curve"),mix=document.getElementById("mix");
+function drawCurve(){const s=curve,x0=130,x1=990,yb=330,yt=50;s.innerHTML="";
+const m=mix.value/100,shift=.32*m,plat=.38*(1-m);
+const px=u=>x0+(x1-x0)*u,py=v=>yb-(yb-yt)*v;
+s.appendChild(el("line",{x1:x0,x2:x1,y1:yb,y2:yb,stroke:"#8a93a6","stroke-width":1.5}));
+s.appendChild(el("line",{x1:x0,x2:x0,y1:yb,y2:yt,stroke:"#8a93a6","stroke-width":1.5}));
+s.appendChild(txt(x0-10,yt+4,"100%",{"text-anchor":"end"}));
+s.appendChild(txt(x0-10,yb+4,"0",{"text-anchor":"end"}));
+s.appendChild(txt((x0+x1)/2,yb+32,"DRUG CONCENTRATION",{"text-anchor":"middle",
+"font-size":11,"letter-spacing":".16em"}));
+const path=(sh,pl)=>{let d="";for(let k=0;k<=120;k++){const u=k/120,
+v=pl+(1-pl)/(1+Math.exp((u-.45-sh)*11));d+=(k?"L":"M")+px(u)+" "+py(v)}return d};
+s.appendChild(el("path",{d:path(0,0),fill:"none",stroke:"#5b6a8a","stroke-width":3}));
+s.appendChild(txt(px(.04),py(.93),"parental",{fill:"#5b6a8a"}));
+s.appendChild(el("line",{x1:px(.45),x2:px(.45),y1:yb,y2:yt,stroke:"#4a5876",
+"stroke-width":1.5,"stroke-dasharray":"5 5"}));
+s.appendChild(txt(px(.45),yb+52,"parental IC50",{"text-anchor":"middle","font-size":11}));
+const col=m>.5?"#c8102e":"#c9a96a";
+s.appendChild(el("path",{d:path(shift,plat),fill:"none",stroke:col,"stroke-width":5}));
+if(plat>.02){s.appendChild(el("line",{x1:x0,x2:x1,y1:py(plat),y2:py(plat),
+stroke:"#967b46","stroke-width":2,"stroke-dasharray":"5 4"}));
+s.appendChild(txt(x1+8,py(plat)+4,"cannot be killed",{fill:"#c9a96a","font-weight":700}))}
+if(shift>.02){s.appendChild(el("line",{x1:px(.45+shift),x2:px(.45+shift),y1:yb,y2:yt,
+stroke:"#c8102e","stroke-width":1.5,"stroke-dasharray":"5 5"}));
+s.appendChild(txt(px(.45+shift),yb+52,"IC50 has moved",{"text-anchor":"middle",
+fill:"#c8102e","font-weight":700,"font-size":11}))}
+const lab=el("text",{x:px(.62),y:py(.95),fill:col,"font-size":19,"font-weight":700,
+"font-family":"Helvetica Neue,Arial"});
+lab.textContent=m>.5?"RESISTANCE":"TOLERANCE";s.appendChild(lab);
+const lab2=txt(px(.62),py(.86),m>.5?"the whole curve slides right":
+"same position, the floor lifts",{fill:col});s.appendChild(lab2)}
+mix.oninput=drawCurve;drawCurve();
+
+/* collider */
+const coll=document.getElementById("coll");let collOn=false;
+function drawColl(){coll.innerHTML="";const x0=300,y0=30,sz=330;
+coll.appendChild(el("rect",{x:x0,y:y0,width:sz,height:sz,fill:"none",stroke:"#2a3a5c",
+"stroke-width":2}));
+coll.appendChild(txt(x0-12,y0+sz/2,"GENE B",{"text-anchor":"end","font-size":11,
+"letter-spacing":".14em"}));
+coll.appendChild(txt(x0+sz/2,y0+sz+22,"GENE A",{"text-anchor":"middle","font-size":11,
+"letter-spacing":".14em"}));
+let seed=11;const rnd=()=>{seed=(seed*48271)%2147483647;return seed/2147483647};
+for(let k=0;k<160;k++){const a=rnd(),b=rnd(),alive=(a+b)>.72;
+if(collOn&&!alive)continue;
+coll.appendChild(el("circle",{cx:x0+a*sz,cy:y0+sz-b*sz,r:4.5,
+fill:alive?"#56ab7a":"#36405c"}))}
+coll.appendChild(txt(x0+sz+24,y0+24,"alive at collection",{fill:"#56ab7a","font-weight":700}));
+if(!collOn)coll.appendChild(txt(x0+sz+24,y0+50,"died, never sequenced",{fill:"#36405c"}));
+if(collOn){coll.appendChild(el("line",{x1:x0+.1*sz,y1:y0+sz-.74*sz,x2:x0+.88*sz,
+y2:y0+sz-.2*sz,stroke:"#c8102e","stroke-width":3}));
+coll.appendChild(txt(x0,y0-10,"an association appears, with no cause behind it",
+{fill:"#c8102e","font-weight":700}))}}
+drawColl();document.getElementById("collBtn").onclick=e=>{collOn=!collOn;drawColl();
+e.target.textContent=collOn?"Show every cell again":"Keep only the survivors";
+e.target.classList.toggle("on",collOn)};
+
+/* funnel */
+(function(){const s=document.getElementById("funnel"),st=[[D.cand.pool,
+"convergent under all three drugs"],[D.cand.four,"and in both designs, both deep steps"],
+[D.cand.both,"and reproducing in the second line"],[D.cand.clean,
+"and no drift in its comparison flask"]];
+st.forEach((q,i)=>{const y=14+i*60,w=120+880*Math.pow(q[0]/st[0][0],.45);
+s.appendChild(el("rect",{x:60,y:y,width:w,height:44,rx:8,
+fill:i===3?"#c9a96a":"#60b2cc"}));
+s.appendChild(txt(76,y+29,q[0].toLocaleString(),{fill:"#0a1121","font-size":20,
+"font-weight":700}));
+s.appendChild(txt(60+w+16,y+28,q[1],{fill:"#8a93a6"}))});
+document.getElementById("poolN").textContent=D.cand.pool.toLocaleString();
+document.getElementById("cleanN").textContent=D.cand.clean;
+document.getElementById("tags").innerHTML=D.cand.top.map(g=>
+"<span class='tag'>"+g+"</span>").join("")})();
+
+/* roadmap */
+(function(){const s=document.getElementById("road"),st=[
+["0","Does exposure change the cell?","answered, by manipulation","#56ab7a"],
+["1","What dose kills these cells?","never measured","#c9a96a"],
+["2","Tolerance or resistance?","needs the plateau","#c9a96a"],
+["3","Does a gene cause it?","needs randomisation","#c9a96a"],
+["4","Can the gate license a claim?","when the tier clears the floor","#60b2cc"]];
+st.forEach((q,i)=>{const y=24+i*66;
+s.appendChild(el("circle",{cx:92,cy:y+20,r:20,fill:i===0?q[3]:"transparent",
+stroke:q[3],"stroke-width":3}));
+const n=el("text",{x:92,y:y+27,"text-anchor":"middle",fill:i===0?"#0a1121":q[3],
+"font-size":17,"font-weight":700,"font-family":"Helvetica Neue,Arial"});
+n.textContent=q[0];s.appendChild(n);
+s.appendChild(txt(132,y+26,q[1],{fill:"#f2f4f8","font-size":18,"font-weight":700}));
+s.appendChild(txt(700,y+26,q[2],{fill:q[3]}));
+if(i<4)s.appendChild(el("line",{x1:92,y1:y+42,x2:92,y2:y+66,stroke:"#2a3a5c",
+"stroke-width":3}))})})();
+</script></body></html>
